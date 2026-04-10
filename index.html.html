@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siddhivinayak Hospital</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #e3f2fd;
+    scroll-behavior: smooth;
+}
+
+header {
+    background: white;
+    padding: 15px;
+    text-align: center;
+}
+
+nav {
+    background: #1976d2;
+    padding: 10px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+.hero {
+    text-align: center;
+    padding: 40px;
+    background: linear-gradient(to right, #2196f3, #4caf50);
+    color: white;
+}
+
+.container {
+    width: 320px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+input, select {
+    width: 100%;
+    padding: 8px;
+    margin: 5px 0;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #4caf50;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.doctors {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    width: 180px;
+    text-align: center;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.card img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    top: 0;
+}
+
+.modal-content {
+    background: white;
+    width: 300px;
+    margin: 15% auto;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Siddhivinayak Hospital</h1>
+</header>
+
+<!-- NAVBAR -->
+<nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#doctors">Doctors</a>
+    <a href="#appointment">Appointment</a>
+</nav>
+
+<!-- HOME -->
+<div class="hero" id="home">
+    <h2>Your Health, Our Priority</h2>
+</div>
+
+<!-- APPOINTMENT -->
+<div class="container" id="appointment">
+    <h3>Book Appointment</h3>
+
+    <form id="appointmentForm">
+        <input type="text" id="name" placeholder="Name" required>
+        <input type="number" id="age" placeholder="Age" min="1" required>
+
+        <select id="doctor" required>
+            <option value="">Select Doctor</option>
+            <option>Dr. Aisha Sharma</option>
+            <option>Dr. Raj Malhotra</option>
+            <option>Dr. Priya Mehta</option>
+        </select>
+
+        <input type="date" id="date" required>
+        <input type="time" id="time" required>
+
+        <p><b>OPD Fee: ₹300</b></p>
+        <p><b>OPD Timing: 10:00 AM – 5:00 PM</b></p>
+
+        <button type="submit">Appointment Confirm</button>
+    </form>
+</div>
+
+<!-- DOCTORS -->
+<h2 id="doctors" style="text-align:center;">Our Doctors</h2>
+<div class="doctors">
+
+    <div class="card">
+        <img src="https://randomuser.me/api/portraits/women/44.jpg">
+        <h4>Dr. Aisha Sharma</h4>
+        <p>Cardiologist</p>
+    </div>
+
+    <div class="card">
+        <img src="https://randomuser.me/api/portraits/men/32.jpg">
+        <h4>Dr. Raj Malhotra</h4>
+        <p>Orthopedic</p>
+    </div>
+
+    <div class="card">
+        <img src="https://randomuser.me/api/portraits/women/68.jpg">
+        <h4>Dr. Priya Mehta</h4>
+        <p>Pediatrician</p>
+    </div>
+
+</div>
+
+<!-- SERVICES -->
+<h2 id="services" style="text-align:center;">Our Services</h2>
+<div class="doctors">
+
+    <div class="card">
+        <h4>Emergency</h4>
+        <p>24/7 Emergency Care</p>
+    </div>
+
+    <div class="card">
+        <h4>OPD Consultation</h4>
+        <p>10 AM – 5 PM</p>
+    </div>
+
+    <div class="card">
+        <h4>Laboratory</h4>
+        <p>Blood Tests</p>
+    </div>
+
+    <div class="card">
+        <h4>Pharmacy</h4>
+        <p>Medicines Available</p>
+    </div>
+
+    <div class="card">
+        <h4>Radiology</h4>
+        <p>X-Ray & Scan</p>
+    </div>
+
+    <div class="card">
+        <h4>ICU</h4>
+        <p>Critical Care</p>
+    </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+    <div class="modal-content" id="modalContent"></div>
+</div>
+
+<script>
+document.getElementById("appointmentForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let age = parseInt(document.getElementById("age").value);
+    let doctor = document.getElementById("doctor").value;
+    let date = document.getElementById("date").value;
+    let time = document.getElementById("time").value;
+
+    let modal = document.getElementById("modal");
+    let content = document.getElementById("modalContent");
+
+    if (age <= 0 || isNaN(age)) {
+        content.innerHTML = `<h3>Invalid Age</h3><p>Age must be greater than 0</p><button onclick="closeModal()">OK</button>`;
+        modal.style.display = "block";
+        return;
+    }
+
+    let hour = parseInt(time.split(":")[0]);
+
+    if (hour < 10 || hour >= 17) {
+        content.innerHTML = `<h3>Invalid Time</h3><p>OPD available only 10 AM – 5 PM</p><button onclick="closeModal()">OK</button>`;
+        modal.style.display = "block";
+        return;
+    }
+
+    content.innerHTML = `
+    <h3>Appointment Confirmed</h3>
+    <p><b>${doctor}</b></p>
+    <p>${date} | ${time}</p>
+    <p>${name} (Age: ${age})</p>
+    <button onclick="closeModal()">OK</button>
+    `;
+
+    modal.style.display = "block";
+});
+
+function closeModal() {
+    document.getElementById("modal").style.display = "none";
+    document.getElementById("appointmentForm").reset();
+}
+</script>
+
+</body>
+</html>
